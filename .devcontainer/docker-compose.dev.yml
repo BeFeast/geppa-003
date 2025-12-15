@@ -1,0 +1,23 @@
+services:
+  devbox:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspace:cached
+      - backend-venv:/workspace/backend/.venv
+      - frontend-node-modules:/workspace/frontend/node_modules
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://geppa-003:XDsexG9w7B7ZNcqs@10.10.0.13:5432/geppa-003
+      - REDIS_URL=redis://10.10.0.13:6379/3
+      - PYTHONPATH=/workspace/backend
+    ports:
+      - "3000:3000"
+      - "8000:8000"
+    networks:
+      - default
+    command: sleep infinity
+
+volumes:
+  backend-venv:
+  frontend-node-modules:
